@@ -1,7 +1,10 @@
+
 # Terraform
-**/.terraform/*
+**/.terraform/
 *.tfstate
 *.tfstate.*
+*.backup
+*.tfplan
 
 # Logs
 crash.log
@@ -23,16 +26,24 @@ terraform.rc
 
 # Vault / backup
 *.snap
+vault-backup-*
 
-# 🔐 Credentials (spesifik)
-*-key.json
-*credentials*.json
-service-account*.json
-
-# Secret folders
+# Sensitive folders
+learn-gcp-kms-unseal/
+vault-extra-config/
 secrets/
 credentials/
 
-# Env
+# Credentials
+*-key.json
+*credentials*.json
+service-account*.json
+application_default_credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Environment
 .env
 .env.*

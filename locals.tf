@@ -1,5 +1,5 @@
 locals {
-  project_id = "project-0497ef4c-ab4c-42b5-96c"
+  project_id = "project_id"
   region     = "us-central1"
   zone       = "us-central1-a"
   apis = [

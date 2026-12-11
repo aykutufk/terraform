@@ -10,12 +10,12 @@ terraform {
     }
   }
   backend "gcs" {
-    bucket  = "inosis-vault-backups-project-0497ef4c-ab4c-42b5-96c" # GCP'de önceden oluşturulmuş bir bucket adı
+    bucket  = "gcs_bucket_name" 
     prefix  = "terraform/state"
   }
 }
 provider "google" {
-  project = "project-0497ef4c-ab4c-42b5-96c"
+  project = "project_id"
   region  = "us-central1"
   zone    = "us-central1-a"
 }
@@ -23,7 +23,7 @@ data "google_client_config" "default" {}
 
 data "google_container_cluster" "inosis_cluster" {
   name     = "inosis-gke-cluster"
-  location = "us-central1-a" # Senin cluster'ın lokasyonu neyse o kalsın
+  location = "us-central1-a" 
 }
 provider "kubernetes" {
   host                   = "https://${data.google_container_cluster.inosis_cluster.endpoint}"

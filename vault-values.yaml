@@ -1,20 +1,20 @@
 server:
-  # 🎯 Podların hangi node'da çalışacağı (Kendi tercihin olan "application"da tuttum)
+
   nodeSelector:
     layer: "application"
 
-  # 🎯 Workload Identity için bağladığımız Service Account
+
   serviceAccount:
     create: false
     name: vault-sa
 
-  # 🎯 HA + Raft Yapılandırması
+
   ha:
     enabled: true
     replicas: 2
     raft:
       enabled: true
-      setNodeId: true # Kubernetes pod ismini Raft node ID'si yapar (Kritik!)
+      setNodeId: true 
       config: |
         ui = true
 
@@ -39,13 +39,11 @@ server:
   dataStorage:
     enabled: true
     size: 10Gi
-    # Not: Storage class belirtmezsen GKE varsayılan SSD (standard-rwo) kullanır.
 
   resources:
     requests:
       memory: "256Mi"
       cpu: "100m"
 
-# 🔥 Injector uygulamalara secret basmak için gereklidir
 injector:
   enabled: true

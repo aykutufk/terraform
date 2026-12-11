@@ -1,10 +1,10 @@
 resource "google_compute_instance" "monitoring_vm" {
   name         = "inosis-monitoring"
-  machine_type = "e2-medium" # 2 vCPU, 4GB RAM
+  machine_type = "e2-medium" 
   zone         = "us-central1-a"
   depends_on   = [google_project_service.api]
   
-  # Güvenlik duvarının bu makineyi tanıması için bir etiket veriyoruz
+ 
   tags         = ["monitoring-hub"]
 
   boot_disk {
@@ -18,7 +18,7 @@ resource "google_compute_instance" "monitoring_vm" {
     network    = google_compute_network.inosis_vpc.id
     subnetwork = google_compute_subnetwork.inosis_subnet.id
     access_config {
-      # Dışarıdan Grafana'ya erişebilmen için statik olmayan bir IP atar
+     
     }
   }
 
@@ -42,7 +42,7 @@ resource "google_compute_instance" "monitoring_vm" {
           - "9090:9090"
         command:
           - '--config.file=/etc/prometheus/prometheus.yml'
-          - '--web.enable-remote-write-receiver' # ÇOK ÖNEMLİ: GKE'den gelecek verileri kabul etmesi için
+          - '--web.enable-remote-write-receiver' 
       loki:
         image: grafana/loki:latest
         ports:
@@ -70,7 +70,7 @@ resource "google_compute_firewall" "monitoring_fw" {
     ports    = ["22", "3000", "3100", "9090"]
   }
 
-  # Şimdilik her yerden erişime açıyoruz (Test ortamı)
+ 
   source_ranges = ["0.0.0.0/0"] 
   target_tags   = ["monitoring-hub"]
 }
